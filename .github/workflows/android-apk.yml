@@ -36,7 +36,9 @@ jobs:
 
       - name: Build debug APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        run: |
+          echo 'configurations.all { resolutionStrategy { force "org.jetbrains.kotlin:kotlin-stdlib:1.8.22", "org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.8.22", "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8.22" } }' >> app/build.gradle
+          ./gradlew assembleDebug
 
       - uses: actions/upload-artifact@v4
         with:
